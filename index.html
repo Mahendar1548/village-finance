@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title data-i18n="pageTitle">Village Finance — Interest Calculator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Telugu:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo">₹</div>
+        <div class="brand-text">
+          <h1 data-i18n="brandTitle">Village Finance</h1>
+          <p data-i18n="brandSubtitle">Interest Calculator</p>
+        </div>
+      </div>
+      <div class="lang-toggle" role="tablist" aria-label="Language">
+        <button
+          type="button"
+          class="lang-btn active"
+          data-lang="en"
+          role="tab"
+          aria-selected="true"
+        >
+          English
+        </button>
+        <button
+          type="button"
+          class="lang-btn"
+          data-lang="te"
+          role="tab"
+          aria-selected="false"
+        >
+          తెలుగు
+        </button>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="card">
+        <h2 data-i18n="formHeading">Enter loan details</h2>
+        <form id="calc-form" novalidate>
+          <div class="grid">
+            <label class="field">
+              <span data-i18n="labelPrincipal">Principal amount (₹)</span>
+              <input
+                type="number"
+                id="principal"
+                name="principal"
+                min="0"
+                step="0.01"
+                required
+                placeholder="10000"
+              />
+              <small
+                class="hint"
+                id="principalWords"
+                aria-live="polite"
+              ></small>
+            </label>
+
+            <label class="field">
+              <span data-i18n="labelRate"
+                >Interest rate (₹ per 100 per month)</span
+              >
+              <input
+                type="number"
+                id="rate"
+                name="rate"
+                min="0"
+                step="0.01"
+                required
+                placeholder="2"
+              />
+            </label>
+
+            <label class="field">
+              <span data-i18n="labelStartDate">Loan given date</span>
+              <input type="date" id="startDate" name="startDate" required />
+            </label>
+
+            <label class="field">
+              <span data-i18n="labelEndDate">Return date</span>
+              <input type="date" id="endDate" name="endDate" required />
+            </label>
+
+            <label class="field">
+              <span data-i18n="labelCompound"
+                >Compounding period (months)</span
+              >
+              <input
+                type="number"
+                id="compoundMonths"
+                name="compoundMonths"
+                min="1"
+                step="1"
+                required
+                placeholder="6"
+              />
+            </label>
+          </div>
+
+          <div class="actions">
+            <button type="submit" class="btn primary" data-i18n="btnCalculate">
+              Calculate
+            </button>
+            <button type="reset" class="btn ghost" data-i18n="btnReset">
+              Reset
+            </button>
+          </div>
+          <p id="form-error" class="form-error" role="alert"></p>
+        </form>
+      </section>
+
+      <section id="results" class="card results hidden" aria-live="polite">
+        <h2 data-i18n="resultsHeading">Calculation breakdown</h2>
+
+        <div class="summary-top">
+          <div class="pill">
+            <span class="pill-label" data-i18n="labelDuration">Duration</span>
+            <span class="pill-value" id="durationText">—</span>
+          </div>
+        </div>
+
+        <h3 data-i18n="periodsHeading">Per compounding period</h3>
+        <div class="periods" id="periodsList"></div>
+
+        <div class="summary-final">
+          <div class="final-row">
+            <span data-i18n="labelPrincipalOut">Principal</span>
+            <span id="finalPrincipal">—</span>
+          </div>
+          <div class="final-row">
+            <span data-i18n="labelTotalInterest">Total interest</span>
+            <span id="finalInterest">—</span>
+          </div>
+          <div class="final-row grand">
+            <span data-i18n="labelFinalAmount">Final amount</span>
+            <span id="finalAmount">—</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <span data-i18n="footerNote"
+        >Made for village lenders · Simple, transparent calculations</span
+      >
+    </footer>
+
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>
